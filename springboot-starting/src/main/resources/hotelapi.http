@@ -1,0 +1,68 @@
+
+POST http://localhost:8080/api/hotels
+Content-Type: application/json
+
+{
+  "name": "Test Hotel",
+  "address": "123 Main St",
+  "state": "CA"
+}
+
+### Get Hotel by ID (GET) - Replace {id} with actual ID from create response
+GET http://localhost:8080/api/hotels/1
+
+### Get All Hotels (GET)
+GET http://localhost:8080/api/hotels
+
+### Get Hotels by City/State (GET) - Note: Endpoint uses "city" but entity has "state"; test accordingly
+GET http://localhost:8080/api/hotels/city/CA
+
+### Update Hotel (PUT) - Replace {id}
+PUT http://localhost:8080/api/hotels/1
+Content-Type: application/json
+
+{
+  "name": "Updated Hotel",
+  "address": "456 Elm St",
+  "state": "NY"
+}
+
+### Delete Hotel (DELETE) - Replace {id}
+DELETE http://localhost:8080/api/hotels/1
+
+### Create Room (POST) - Needs a hotel ID first
+POST http://localhost:8080/api/rooms
+Content-Type: application/json
+
+{
+  "roomnumber": "101",
+  "price": 100.00,
+  "available": true,
+  "hotelId": 1
+}
+
+### Get Room by ID (GET)
+GET http://localhost:8080/api/rooms/1
+
+### Get All Rooms (GET)
+GET http://localhost:8080/api/rooms
+
+### Get Available Rooms in City (GET)
+GET http://localhost:8080/api/rooms/available?city=CA
+
+### Get Rooms by Hotel (GET)
+GET http://localhost:8080/api/rooms/hotel/1
+
+### Update Room (PUT)
+PUT http://localhost:8080/api/rooms/1
+Content-Type: application/json
+
+{
+  "roomnumber": "102",
+  "price": 150.00,
+  "available": false,
+  "hotelId": 1
+}
+
+### Delete Room (DELETE)
+DELETE http://localhost:8080/api/rooms/1

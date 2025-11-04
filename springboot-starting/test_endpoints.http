@@ -1,0 +1,110 @@
+# Hotel Management System API Test File
+# This file contains requests to test all endpoints of the application
+
+### Base URL
+@baseUrl = http://localhost:8080
+
+### Hotel Management Endpoints
+
+# Create a new hotel
+POST {{baseUrl}}/api/hotels
+Content-Type: application/json
+
+{
+  "name": "Grand Plaza Hotel",
+  "city": "New York",
+  "address": "123 Main Street",
+  "rating": 4.5,
+  "description": "A luxurious hotel in the heart of the city"
+}
+
+###
+
+# Get all hotels
+GET {{baseUrl}}/api/hotels
+
+###
+
+# Get hotel by ID (replace 1 with the actual hotel ID)
+GET {{baseUrl}}/api/hotels/1
+
+###
+
+# Update a hotel (replace 1 with the actual hotel ID)
+PUT {{baseUrl}}/api/hotels/1
+Content-Type: application/json
+
+{
+  "name": "Grand Plaza Hotel Updated",
+  "city": "New York",
+  "address": "123 Main Street",
+  "rating": 4.7,
+  "description": "An updated luxurious hotel in the heart of the city"
+}
+
+###
+
+# Delete a hotel (replace 1 with the actual hotel ID)
+DELETE {{baseUrl}}/api/hotels/1
+
+###
+
+# Get hotels by city
+GET {{baseUrl}}/api/hotels/city/New York
+
+###
+
+### Room Management Endpoints
+
+# Create a new room
+POST {{baseUrl}}/api/rooms
+Content-Type: application/json
+
+{
+  "roomNumber": "101",
+  "type": "Deluxe",
+  "price": 150.00,
+  "available": true,
+  "hotelId": 1
+}
+
+###
+
+# Get all rooms
+GET {{baseUrl}}/api/rooms
+
+###
+
+# Get room by ID (replace 1 with the actual room ID)
+GET {{baseUrl}}/api/rooms/1
+
+###
+
+# Update a room (replace 1 with the actual room ID)
+PUT {{baseUrl}}/api/rooms/1
+Content-Type: application/json
+
+{
+  "roomNumber": "101",
+  "type": "Deluxe",
+  "price": 175.00,
+  "available": false,
+  "hotelId": 1
+}
+
+###
+
+# Delete a room (replace 1 with the actual room ID)
+DELETE {{baseUrl}}/api/rooms/1
+
+###
+
+# Get available rooms in a city
+GET {{baseUrl}}/api/rooms/available?city=New York
+
+###
+
+# Get rooms by hotel ID (replace 1 with the actual hotel ID)
+GET {{baseUrl}}/api/rooms/hotel/1
+
+###
